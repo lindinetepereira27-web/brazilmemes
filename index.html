@@ -1,0 +1,77 @@
+!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b42">
+<title>BrazilMemes 🇧🇷</title>
+<style>
+:root{--g:#087b42;--gd:#075b33;--y:#ffdc45;--bg:#f3f6f3;--ink:#17231b;--muted:#6b776f;--line:#e1e9e2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,var(--gd),var(--g));color:white;padding:15px max(16px,calc((100% - 1120px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:1.45rem;font-weight:950;letter-spacing:-1px}.logo b{color:var(--y)}nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:white;font:inherit;font-weight:800;padding:9px 12px;border-radius:10px;cursor:pointer}nav button.active,nav button:hover{background:#ffffff24}
+.hero{max-width:1120px;margin:auto;padding:38px 18px 30px}.hero h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1;margin:0 0 10px;letter-spacing:-2px}.hero p{margin:0;color:#e2f2e7}
+.search{max-width:1120px;margin:0 auto;padding:0 18px 20px;display:flex;gap:8px}.search input{width:100%;padding:13px 15px;border:0;border-radius:12px;font:inherit}.search button,.primary{border:0;background:var(--y);color:#302800;padding:12px 17px;border-radius:12px;font-weight:850;font:inherit;cursor:pointer}
+main{max-width:1120px;margin:auto;padding:22px 18px 65px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:16px}.heading h2{margin:0;font-size:1.6rem}.heading p{margin:4px 0 0;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.filter{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;font-weight:750;cursor:pointer}.filter.active{background:var(--g);border-color:var(--g);color:white}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.post{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #17351b0b}.post img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e5eee7}.postbody{padding:13px 14px}.postbody h3{margin:0 0 7px;font-size:1.03rem;overflow-wrap:anywhere}.caption{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:.78rem;color:var(--muted);margin-bottom:10px}.postactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.smallbtn{border:0;background:#eff5f0;border-radius:9px;padding:8px 10px;font-weight:750;cursor:pointer;color:#294332}.smallbtn.liked{background:#ffe8eb;color:#b52242}.comments{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.commentlist{font-size:.88rem;display:grid;gap:7px;margin-bottom:9px}.comment{overflow-wrap:anywhere}.comment strong{color:var(--g)}.commentform{display:flex;gap:6px}.commentform input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:.88rem}.commentform button{border:0;background:var(--g);color:white;border-radius:9px;padding:8px 11px;font-weight:800;cursor:pointer}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;max-width:720px}.panel h2{margin-top:0}.field{display:grid;gap:6px;margin:13px 0}.field label{font-weight:800}.field input,.field textarea{width:100%;border:1px solid #d6e1d8;border-radius:10px;padding:12px;font:inherit}.field textarea{min-height:95px;resize:vertical}.preview{max-width:100%;max-height:320px;object-fit:contain;border-radius:12px;display:none;background:#eef3ef}.hint{font-size:.82rem;color:var(--muted);line-height:1.5}.empty{background:white;border:1px dashed #cbd8cd;border-radius:16px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;background:#10271b;color:#d9e6dc;padding:24px 15px}footer b{color:var(--y)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14281c;color:white;padding:12px 17px;border-radius:999px;display:none;z-index:10;box-shadow:0 8px 25px #0003}
+@media(max-width:800px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.feed{grid-template-columns:1fr}.hero{padding-top:30px}.search{flex-wrap:wrap}.search button{width:100%}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">🇧🇷 BRAZIL<b>MEMES</b></div>
+ <nav><button class="active" data-page="feedPage">🏠 Memes</button><button data-page="postPage">📤 Postar meme</button></nav></div>
+ <section class="hero"><h1>A internet brasileira<br>sem freio. 💀</h1><p>Publique, pesquise e comente memes. Aqui o bom senso tira folga.</p></section>
+ <div class="search"><input id="search" type="search" placeholder="🔎 Pesquisar memes por título ou legenda..." aria-label="Pesquisar memes"><button id="clearSearch">Limpar</button></div>
+</header>
+<main>
+ <section class="page active" id="feedPage">
+  <div class="heading"><div><h2>🔥 Feed da comunidade</h2><p>Memes publicados neste navegador.</p></div></div>
+  <div class="filters"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="Animais">🐾 Animais</button><button class="filter" data-filter="Futebol">⚽ Futebol</button><button class="filter" data-filter="Brasil">🇧🇷 Brasil</button><button class="filter" data-filter="Sem contexto">💀 Sem contexto</button></div>
+  <div class="feed" id="feed"></div>
+ </section>
+ <section class="page" id="postPage">
+  <div class="panel"><h2>📤 Publicar um meme</h2><p class="hint">Escolha uma imagem, dê um título e escreva a legenda. O post aparecerá no feed.</p>
+   <form id="postForm">
+    <div class="field"><label for="image">Imagem do meme</label><input id="image" type="file" accept="image/*" required><img id="preview" class="preview" alt="Prévia da imagem"></div>
+    <div class="field"><label for="title">Título</label><input id="title" maxlength="80" required placeholder="Ex.: Quando a internet cai..."></div>
+    <div class="field"><label for="caption">Legenda</label><textarea id="caption" maxlength="500" required placeholder="Escreva a legenda do meme..."></textarea></div>
+    <div class="field"><label for="category">Categoria</label><select id="category"><option>Sem contexto</option><option>Animais</option><option>Futebol</option><option>Brasil</option></select></div>
+    <button class="primary" type="submit">Publicar no feed 🚀</button>
+   </form>
+   <p class="hint">Protótipo local: publicações e comentários ficam salvos neste navegador e não são enviados para outros visitantes. Para uma comunidade pública, precisaremos de servidor, banco de dados, contas e moderação.</p>
+  </div>
+ </section>
+</main>
+<footer><b>BrazilMemes 🇧🇷</b><br>Humor nacional, sem garantia de sanidade.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='brazilmemes_posts_v2';let posts=[];let filter='all';let query='';
+const seed=[
+ {id:'s1',title:'Reunião de capivaras',caption:'Pauta: absolutamente nada. A reunião foi um sucesso.',category:'Animais',image:svg('🐹','REUNIÃO DE CAPIVARAS','#c5f0d1','#ffe477'),likes:128,comments:[{name:'Zé do Meme',text:'A capivara é a CEO.'}]},
+ {id:'s2',title:'O acréscimo infinito',caption:'O juiz: só mais um ataque.',category:'Futebol',image:svg('⚽','+ 47 MINUTOS','#c7e4ff','#f6c8e6'),likes:96,comments:[]},
+ {id:'s3',title:'O Wi-Fi pediu férias',caption:'O roteador está pensando na vida.',category:'Sem contexto',image:svg('📶','A INTERNET CAIU','#ffd1b9','#fff0a8'),likes:204,comments:[]}
+];
+function svg(emoji,text,c1,c2){let s=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650"><defs><linearGradient id="g"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="42%" text-anchor="middle" font-size="130">${emoji}</text><text x="50%" y="67%" text-anchor="middle" font-family="Arial" font-weight="900" font-size="48" fill="#18231d">${text}</text></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));posts=Array.isArray(x)?x:seed.slice()}catch{posts=seed.slice()}if(!posts.length)posts=seed.slice()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(posts))}catch{toast('Armazenamento cheio. Tente uma imagem menor.');}}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let root=document.getElementById('feed');root.innerHTML='';let shown=posts.filter(p=>(filter==='all'||p.category===filter)&&(`${p.title} ${p.caption} ${p.category}`).toLowerCase().includes(query));if(!shown.length){root.innerHTML='<div class="empty">Nenhum meme encontrado. Até o meme tirou folga. 🫠</div>';return}
+shown.forEach(p=>{let article=document.createElement('article');article.className='post';article.innerHTML=`<img src="${p.image}" alt="Imagem do meme: ${esc(p.title)}"><div class="postbody"><div class="meta">${esc(p.category)} · ${esc(p.date||'Meme da comunidade')}</div><h3>${esc(p.title)}</h3><p class="caption">${esc(p.caption)}</p><div class="postactions"><button class="smallbtn like ${p.liked?'liked':''}" data-like="${p.id}">${p.liked?'♥':'♡'} Curtir · ${p.likes||0}</button><span class="meta">${(p.comments||[]).length} comentário(s)</span></div><div class="comments"><div class="commentlist">${(p.comments||[]).map(c=>`<div class="comment"><strong>${esc(c.name)}:</strong> ${esc(c.text)}</div>`).join('')||'<span class="meta">Ainda sem comentários. Comece a conversa!</span>'}</div><form class="commentform" data-comment="${p.id}"><input name="comment" maxlength="180" placeholder="Escreva um comentário..." required><button>Enviar</button></form></div></div>`;root.appendChild(article)});
+root.querySelectorAll('[data-like]').forEach(b=>b.addEventListener('click',()=>{let p=posts.find(x=>x.id===b.dataset.like);p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));save();render()}));
+root.querySelectorAll('[data-comment]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();let p=posts.find(x=>x.id===f.dataset.comment);p.comments=p.comments||[];p.comments.push({name:'Visitante',text:f.comment.value.trim()});save();render();toast('Comentário publicado!')}));
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));}));
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));filter=b.dataset.filter;render()}));
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();render()});
+document.getElementById('clearSearch').addEventListener('click',()=>{document.getElementById('search').value='';query='';render()});
+let selectedImage='';
+document.getElementById('image').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Escolha um arquivo de imagem.');return}if(f.size>2*1024*1024){toast('Imagem muito grande. Use até 2 MB neste protótipo.');e.target.value='';return}let r=new FileReader();r.onload=()=>{selectedImage=r.result;let p=document.getElementById('preview');p.src=selectedImage;p.style.display='block'};r.readAsDataURL(f)});
+document.getElementById('postForm').addEventListener('submit',e=>{e.preventDefault();if(!selectedImage){toast('Escolha uma imagem primeiro.');return}posts.unshift({id:'p'+Date.now(),title:document.getElementById('title').value.trim(),caption:document.getElementById('caption').value.trim(),category:document.getElementById('category').value,image:selectedImage,likes:0,liked:false,comments:[],date:'Publicado agora'});save();render();e.target.reset();selectedImage='';document.getElementById('preview').style.display='none';document.querySelector('nav button[data-page="feedPage"]').click();toast('Meme publicado no feed! 🇧🇷')});
+load();render();
+</script>
+</body></html>
